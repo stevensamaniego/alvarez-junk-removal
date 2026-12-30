@@ -75,3 +75,7 @@ None. No env vars, no secrets. GitHub Pages config lives on the repo (Settings �
 - Files: `img/hero.jpg` 1920×1081 (Lanczos up from 1672 + light unsharp, q82, 312 KB), `img/hero-mobile.jpg` 1080×1919 (q80, 378 KB). Same filenames → browsers that saw the old hero need a hard refresh (GitHub Pages caches 10 min).
 - CSS: hero img anchored right (`object-position: 100% 42%; transform-origin: 100% 50%`) so the truck's front never clips under the 1.12 Ken Burns zoom at any width; mobile breakpoint resets the origin to center. Overlay gradient lightened (0.94/0.78/0.38/0.62 → 0.92/0.72/0.28/0.42, vertical top 0.55 → 0.45) so the sunset reads; headline side stays ≥0.72.
 - Alt text now describes the picture. Verified 1440×900, 1920×1080, 390×844 via Playwright against the local server.
+
+### 2026-12-30 — Self-hosted runner removed; Pages back to the standard builder
+- The self-hosted runner was a diagnostic: a job pinned to an online, idle runner on the Mac mini still never dispatched, which proved the stall was GitHub's job-assignment backlog (confirmed by GitHub's incident "Run start delays for Actions runners", opened 20:10Z) and not this repo. Steven: no local runners now that the cause is known.
+- Reverted: runner `orion-macmini` unregistered and deleted, `~/actions-runner` trashed, `.github/workflows/deploy-pages.yml` removed, Pages `build_type` set back to `legacy` (branch `main`, path `/`). Deploys are GitHub's built-in `pages-build-and-deployment` again — nothing to maintain.
