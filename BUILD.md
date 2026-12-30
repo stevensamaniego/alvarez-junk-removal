@@ -63,3 +63,8 @@ None. No env vars, no secrets. GitHub Pages config lives on the repo (Settings �
 - GSAP + CSS transforms: never pre-hide with a CSS `transform` and then animate `yPercent`/`xPercent` — GSAP reads the CSS transform as px and stacks the percent on top. Either animate the same unit you pre-set, or `gsap.set({ y: 0, yPercent: N })` first.
 - The marquee duplicates its own innerHTML on load for the seamless loop — translations run before that (dictionary applies to the original spans; duplicated ones are copies of whatever was there). If you add marquee items, keep `data-i18n` keys on them.
 - Playwright screenshots: wait ≥3.2 s after `networkidle` (preloader 1.3 s + hero intro), and scroll through the page before a full-page capture or every `[data-reveal]` is still at opacity 0.
+
+### 2026-12-30 — Deploy moved to self-hosted runner (GitHub hosted-runner outage)
+- GitHub-hosted runners stopped assigning jobs account-wide (~18:39Z); `pages-build-and-deployment` sat queued 3h+. Control rebuild on salsironworks stuck identically; unrelated accounts reported the same. Not a repo/billing/DNS issue.
+- Fix: Pages `build_type` switched legacy → `workflow`; added `.github/workflows/deploy-pages.yml` running on a self-hosted runner (`orion-macmini`, labels `self-hosted,orion`) on Orion's Mac mini. Tarball built with bsdtar (upload-pages-artifact needs GNU tar) → `upload-artifact` as `github-pages` → `deploy-pages@v4`.
+- Runner is temporary: remove it (and optionally switch build_type back to legacy) once GitHub's hosted runners recover. Workflow triggers only on push to main / manual dispatch.

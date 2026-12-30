@@ -1,0 +1,46 @@
+name: Deploy to GitHub Pages (self-hosted)
+
+# Deploys the static site via a self-hosted runner on Orion's Mac mini.
+# Added 2026-12-30 because GitHub-hosted runners stopped picking up jobs
+# account-wide (pages-build-and-deployment queued for hours).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, orion]
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # bsdtar on macOS lacks --hard-dereference, so skip upload-pages-artifact
+      # and build the tarball ourselves. deploy-pages only needs an artifact
+      # named "github-pages" containing a tar of the site root.
+      - name: Archive site
+        run: |
+          tar -cf "$RUNNER_TEMP/artifact.tar" --exclude=./.git --exclude=./.github .
+          ls -la "$RUNNER_TEMP/artifact.tar"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
