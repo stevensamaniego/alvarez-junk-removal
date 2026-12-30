@@ -1,9 +1,9 @@
-# Alvarez Junk Removal & Yard Services — Build Doc
+# Alvarez Junk Pro's — Build Doc
 
 > The history of how this was made. Update the Build Log every time the project is touched.
 
 ## What it is
-One-page marketing site for Juan Alvarez (Steven's friend), a junk removal + yard services operator in El Paso, TX (915-270-1342). Replaces his Craigslist post (id 8020071660) as the thing he can send people. Junk removal is the lead service; yard work (grass, palms, weeds, turf, bin cleaning, dog waste) is second. Bilingual EN/ES. Hosted on GitHub Pages under Steven's account.
+One-page marketing site for Alvarez Junk Pro's — Juan Alvarez (Steven's friend), junk removal + yard services, El Paso, TX (915-270-1342). Domain alvarezjunkpros.com (Steven's GoDaddy). Replaces his Craigslist post (id 8020071660) as the thing he can send people. Junk removal is the lead service; yard work (grass, palms, weeds, turf, bin cleaning, dog waste) is second. Bilingual EN/ES. Hosted on GitHub Pages under Steven's account.
 
 ## Stack & architecture
 - Static: one `index.html`, `css/style.css`, `js/main.js`, `js/i18n.js`, `img/` — no build step, no framework.
@@ -12,11 +12,12 @@ One-page marketing site for Juan Alvarez (Steven's friend), a junk removal + yar
 - Icons: inline SVG sprite (Lucide, MIT) at the bottom of index.html.
 - i18n: English lives in the markup; `js/i18n.js` holds the Spanish dictionary keyed by `data-i18n` / `data-i18n-html`. `main.js` snapshots the EN markup on load, swaps `innerHTML` on toggle, and re-splits the animated headings. Preference saved in `localStorage` (`alvarez-lang`).
 - Sections: preloader → hero (word-reveal, Ken Burns) → marquee → Junk removal (bento grid + How it works) → Yard services (sticky parallax collage + list) → Before/After (2 drag sliders + 2 scroll-scrubbed wipes) → Gallery (lightbox) → Contact (giant phone number) → footer. Mobile: hamburger full-screen menu + sticky Call/Text bar.
-- Images: Juan's Craigslist photos (21, pulled 2026-12-30, resized to ≤1400px, phone screenshots cropped) + 7 Unsplash stock photos for the junk-removal cards and hero (Unsplash licence, no attribution required). Craigslist images are 1200×900 max.
+- Images: Juan's Craigslist photos (21, pulled 2026-12-30, resized to ≤1400px, phone screenshots cropped) + 2 phone photos of his truck/dump trailer from Steven (hero desktop 3:2 crop upscaled 921→1600 w/ unsharp, hero-mobile 3:4 portrait via `<picture>`, work-truck + work-dump in gallery/CTA tile) + 5 Unsplash stock photos for the junk category cards (Unsplash licence, no attribution required).
 
 ## How to run, build, deploy
 - Local: `cd ~/Projects/alvarez-junk-removal && python3 -m http.server 8765` → http://127.0.0.1:8765/
-- Deploy: push `main` → GitHub Pages (branch `main`, path `/`, `.nojekyll` present). No CI.
+- Deploy: push `main` → GitHub Pages (branch `main`, path `/`, `.nojekyll` present, `CNAME` = alvarezjunkpros.com). No CI.
+- Custom domain DNS (GoDaddy): A @ → 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME www → stevensamaniego.github.io. After GitHub's DNS check passes and the cert is issued: `gh api -X PUT repos/stevensamaniego/alvarez-junk-removal/pages -F https_enforced=true`.
 - Screenshots/QA: `/tmp/juan-site/shoot.mjs` pattern (Playwright from `~/Projects/ztex-utilityops/node_modules`, Chrome channel) — desktop 1440×900 + mobile 390×844, scrolls through to fire reveals.
 
 ## Configuration
@@ -40,9 +41,16 @@ None. No env vars, no secrets. GitHub Pages config lives on the repo (Settings �
 - ES labels for the desktop nav/brand shortened (they wrapped); the mobile menu got its own longer keys (`menu.*`).
 - Repo created, pushed, Pages enabled (see Current status for the URL).
 
+### 2026-12-30 — v1.1 name, domain, real truck photos (Orion, MAC)
+- Steven: business name is "Alvarez Junk Pro's" (apostrophe as he typed it), he owns alvarezjunkpros.com (GoDaddy, parked), and pasted two phone screenshots of Juan's truck + dump trailer.
+- Name applied to title/meta/JSON-LD/preloader/nav/footer; canonical + og:url/og:image absolute on the domain.
+- Photos: trimmed phone bars (fuzz-trim), desktop hero = 3:2 crop of the loaded trailer upscaled to 1600 with unsharp; mobile hero = 3:4 portrait crop via `<picture>`; landfill dump shot → junk CTA tile background + gallery; truck shot → gallery (replaced the cleared-lot photo so the 4-col grid stays balanced). Removed unused stock (junk-fridge, junk-curb).
+- CNAME file + Pages cname set via API. Mobile brand nowrap at 0.82rem (was wrapping at 390px).
+- Pages note: every API change to the Pages config (cname) or push cancels the queued "pages build and deployment" run and re-queues it; GitHub's runner queue was slow today (10+ min). Don't poke it repeatedly.
+
 ## Current status & next steps
-- Status: v1 live on GitHub Pages (project site under stevensamaniego.github.io). Custom domain not set — needs a domain from Steven/Juan + `CNAME` file + DNS.
-- Open: confirm business name with Juan (site says "Alvarez Junk Removal & Yard Services" — his card just says "Yard Cleaning / Juan"); confirm service area wording; swap stock hero for a photo of Juan's actual truck when he has one; Google Business Profile link once he has one.
+- Status: v1.1 pushed; GitHub Pages serving at stevensamaniego.github.io/alvarez-junk-removal/ once the Actions queue clears; custom domain alvarezjunkpros.com set on Pages + CNAME file, WAITING on Steven's GoDaddy DNS change, then enforce HTTPS.
+- Open: Google Business Profile link once Juan has one; more real job photos as he sends them.
 
 ## Gotchas
 - GSAP + CSS transforms: never pre-hide with a CSS `transform` and then animate `yPercent`/`xPercent` — GSAP reads the CSS transform as px and stacks the percent on top. Either animate the same unit you pre-set, or `gsap.set({ y: 0, yPercent: N })` first.

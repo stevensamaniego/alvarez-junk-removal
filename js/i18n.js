@@ -2,7 +2,7 @@
    Keys with data-i18n-html may contain <em> for the accent word. */
 window.I18N = {
   es: {
-    'brand.tag': 'Limpieza de yardas y basura',
+    'brand.tag': 'Basura y limpieza de yardas · El Paso',
     'nav.junk': 'Basura',
     'nav.yard': 'Yardas',
     'nav.results': 'Antes y después',
