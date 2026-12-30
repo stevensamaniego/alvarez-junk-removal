@@ -188,7 +188,7 @@ body.nav-light .nav.is-scrolled { background: rgba(244, 239, 230, 0.78); color: 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"); }
 .hero__content { position: relative; max-width: 760px; }
 .hero__eyebrow { color: var(--cream); opacity: 0.85; }
-.hero__title { font-size: clamp(3rem, 6.8vw, 5.8rem); line-height: 0.9; margin: 8px 0 24px; }
+.hero__title { font-size: clamp(2.7rem, 6.8vw, 5.8rem); line-height: 0.9; margin: 8px 0 24px; }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero__title .word { display: inline-block; transform: translateY(110%); }
 .hero__title .accent { color: var(--orange); }
