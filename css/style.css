@@ -387,7 +387,16 @@ html.no-motion [data-split] .sw > span, html.no-motion [data-split] .sw > em > s
   .burger { display: block; }
   .hero { padding-bottom: 120px; }
   .hero__inner { grid-template-columns: 1fr; gap: 0; }
-  .hero__logo { order: -1; width: 128px; margin: 0 0 14px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55)); }
+  .hero__logo { order: -1; width: clamp(200px, 58vw, 260px); margin: 0 auto 14px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6)); }
+  .hero__content { text-align: center; margin: 0 auto; }
+  .hero__eyebrow, .hero__cta, .hero__chips { justify-content: center; }
+  .hero__sub { margin-left: auto; margin-right: auto; }
+}
+/* Short phones (iPhone SE class): keep the Call button above the fold */
+@media (max-width: 860px) and (max-height: 700px) {
+  .hero__logo { width: clamp(150px, 42vw, 180px); margin-bottom: 8px; }
+  .hero__title { margin: 4px 0 14px; }
+  .hero__sub { margin-bottom: 18px; }
   .hero__bg img { object-position: 50% 42%; transform-origin: 50% 50%; }
   .nav__name { font-size: 0.95rem; }
   .hero__bg::after { background: linear-gradient(180deg, rgba(14, 15, 18, 0.7) 0%, rgba(14, 15, 18, 0.55) 45%, rgba(14, 15, 18, 0.85) 80%, var(--bg) 100%); }
