@@ -138,7 +138,10 @@
       .to('.hero__cta', { opacity: 1, y: 0, duration: 0.9 }, 0.6)
       .to('.hero__chips', { opacity: 1, y: 0, duration: 0.9 }, 0.75)
       .to('.hero__scroll', { opacity: 1, duration: 0.8 }, 1.1)
+      .fromTo('.hero__logo', { opacity: 0, y: 30, scale: 0.9, rotate: -5 }, { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 1.4, ease: 'power4.out' }, 0.25)
       .fromTo('.hero__bg img', { scale: 1.25 }, { scale: 1.12, duration: 2.4, ease: 'power2.out' }, 0);
+    // gentle float once it has landed
+    gsap.to('.hero__logo img', { y: -12, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.6 });
   }
   function runPreloader() {
     if (!motion || !pre) { introHero(); return; }
@@ -150,8 +153,7 @@
       }
     });
     tl.to('.preloader__bar i', { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0)
-      .to('.preloader__mark span', { y: 0, duration: 0.7, ease: 'power4.out' }, 0.1)
-      .to('.preloader__text span', { y: 0, duration: 0.7, ease: 'power4.out', stagger: 0.08 }, 0.2)
+      .to('.preloader__logo', { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' }, 0.05)
       .to('.preloader__inner', { y: -20, opacity: 0, duration: 0.5, ease: 'power2.in' }, 1.15)
       .to(pre, { yPercent: -100, duration: 0.8, ease: 'power4.inOut' }, 1.3);
   }
@@ -233,6 +235,7 @@
     // Hero image drift on scroll
     gsap.to('.hero__bg img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__content', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '40% top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__logo', { yPercent: -22, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
 
     // Parallax figures in the yard section
     document.querySelectorAll('[data-parallax]').forEach(function (el) {

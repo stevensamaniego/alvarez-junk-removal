@@ -1,9 +1,9 @@
-# Alvarez Junk Pro's — Build Doc
+# Alvarez Junk Pros — Build Doc
 
 > The history of how this was made. Update the Build Log every time the project is touched.
 
 ## What it is
-One-page marketing site for Alvarez Junk Pro's — Juan Alvarez (Steven's friend), junk removal + yard services, El Paso, TX (915-270-1342). Domain alvarezjunkpros.com (Steven's GoDaddy). Replaces his Craigslist post (id 8020071660) as the thing he can send people. Junk removal is the lead service; yard work (grass, palms, weeds, turf, bin cleaning, dog waste) is second. Bilingual EN/ES. Hosted on GitHub Pages under Steven's account.
+One-page marketing site for Alvarez Junk Pros — Juan Alvarez (Steven's friend), junk removal + yard services, El Paso, TX (915-270-1342). Domain alvarezjunkpros.com (Steven's GoDaddy). Replaces his Craigslist post (id 8020071660) as the thing he can send people. Junk removal is the lead service; yard work (grass, palms, weeds, turf, bin cleaning, dog waste) is second. Bilingual EN/ES. Hosted on GitHub Pages under Steven's account.
 
 ## Stack & architecture
 - Static: one `index.html`, `css/style.css`, `js/main.js`, `js/i18n.js`, `img/` — no build step, no framework.
@@ -42,11 +42,18 @@ None. No env vars, no secrets. GitHub Pages config lives on the repo (Settings �
 - Repo created, pushed, Pages enabled (see Current status for the URL).
 
 ### 2026-12-30 — v1.1 name, domain, real truck photos (Orion, MAC)
-- Steven: business name is "Alvarez Junk Pro's" (apostrophe as he typed it), he owns alvarezjunkpros.com (GoDaddy, parked), and pasted two phone screenshots of Juan's truck + dump trailer.
+- Steven: business name is "Alvarez Junk Pros" (apostrophe as he typed it), he owns alvarezjunkpros.com (GoDaddy, parked), and pasted two phone screenshots of Juan's truck + dump trailer.
 - Name applied to title/meta/JSON-LD/preloader/nav/footer; canonical + og:url/og:image absolute on the domain.
 - Photos: trimmed phone bars (fuzz-trim), desktop hero = 3:2 crop of the loaded trailer upscaled to 1600 with unsharp; mobile hero = 3:4 portrait crop via `<picture>`; landfill dump shot → junk CTA tile background + gallery; truck shot → gallery (replaced the cleared-lot photo so the 4-col grid stays balanced). Removed unused stock (junk-fridge, junk-curb).
 - CNAME file + Pages cname set via API. Mobile brand nowrap at 0.82rem (was wrapping at 390px).
 - Pages note: every API change to the Pages config (cname) or push cancels the queued "pages build and deployment" run and re-queues it; GitHub's runner queue was slow today (10+ min). Don't poke it repeatedly.
+
+### 2026-12-30 — v1.2 logo integration (Orion, MAC)
+- Steven sent Juan's badge logo (1254×1254 PNG, alpha). It reads "ALVAREZ JUNK PROS" (no apostrophe) → site name switched to "Alvarez Junk Pros" to match the logo + domain.
+- Assets: img/logo.webp + logo.png (900px), logo-sm.webp/png (160px nav/footer mark), favicon-64.png, apple-touch-icon.png (favicon.svg removed). Schema `logo` added.
+- Placements: preloader (badge scales in, then wipe), nav mark + footer mark, hero right column (desktop; float + scroll parallax; order -1 at 128px on mobile), hero gradient darkened on the right so the badge sits on a quieter background.
+- Services aligned to the logo's six: "Cleanouts" (home/garage/estate/storage), "Lawn services", new "Tree & brush removal" (lucide tree icon), marquee items added; ES strings added.
+- Verified: desktop 1440×900 (CTA above fold with badge), mobile 390×844 and 390×700 (Call button above fold), preloader frame, services list, footer.
 
 ## Current status & next steps
 - Status: v1.1 pushed; GitHub Pages serving at stevensamaniego.github.io/alvarez-junk-removal/ once the Actions queue clears; custom domain alvarezjunkpros.com set on Pages + CNAME file, WAITING on Steven's GoDaddy DNS change, then enforce HTTPS.

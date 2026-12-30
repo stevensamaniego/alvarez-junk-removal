@@ -111,11 +111,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: fixed; inset: 0; z-index: 1000; background: var(--bg);
   display: grid; place-items: center; color: var(--cream);
 }
-.preloader__inner { display: flex; align-items: center; gap: 18px; }
-.preloader__mark { width: 64px; height: 64px; border-radius: 16px; background: var(--orange); display: grid; place-items: center; font-family: var(--font-display); font-stretch: 112%; font-weight: 900; font-size: 2rem; color: #fff; overflow: hidden; }
-.preloader__mark span, .preloader__text span { display: block; transform: translateY(110%); }
-.preloader__text { display: flex; flex-direction: column; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1; overflow: hidden; }
-.preloader__text span:last-child { font-size: 0.75rem; letter-spacing: 0.22em; color: var(--muted-d); margin-top: 6px; font-weight: 600; }
+.preloader__inner { display: grid; place-items: center; }
+.preloader__logo { display: block; width: clamp(150px, 22vw, 210px); opacity: 0; transform: scale(0.86); filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)); }
+.preloader__logo img { width: 100%; height: auto; display: block; }
 .preloader__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.08); }
 .preloader__bar i { display: block; height: 100%; width: 100%; background: var(--orange); transform-origin: left; transform: scaleX(0); }
 body.is-loading { overflow: hidden; }
@@ -132,8 +130,10 @@ body.is-loading { overflow: hidden; }
 .nav.is-scrolled { background: rgba(14, 15, 18, 0.72); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06); }
 body.nav-light .nav.is-scrolled { background: rgba(244, 239, 230, 0.78); color: var(--ink); box-shadow: 0 1px 0 rgba(18, 19, 23, 0.08); }
 .nav__brand { display: flex; align-items: center; gap: 12px; }
-.nav__mark { width: 40px; height: 40px; border-radius: 11px; background: var(--orange); display: grid; place-items: center; font-family: var(--font-display); font-stretch: 112%; font-weight: 900; font-size: 1.3rem; color: #fff; transition: transform 0.4s var(--ease); }
-.nav__brand:hover .nav__mark { transform: rotate(-8deg) scale(1.06); }
+.nav__mark { display: block; width: 46px; height: 46px; flex: 0 0 auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); transition: transform 0.4s var(--ease); }
+.nav__mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.nav__brand:hover .nav__mark { transform: rotate(-6deg) scale(1.08); }
+.nav__brand--footer .nav__mark { width: 64px; height: 64px; }
 .nav__name { display: flex; flex-direction: column; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; line-height: 1; white-space: nowrap; }
 .nav__name small { font-size: 0.6rem; letter-spacing: 0.16em; font-weight: 600; opacity: 0.7; margin-top: 4px; white-space: nowrap; }
 .nav__links { display: flex; gap: 6px; }
@@ -182,12 +182,15 @@ body.nav-light .nav.is-scrolled { background: rgba(244, 239, 230, 0.78); color: 
 .hero__bg::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 15, 18, 0.94) 0%, rgba(14, 15, 18, 0.78) 38%, rgba(14, 15, 18, 0.25) 70%, rgba(14, 15, 18, 0.45) 100%),
+    linear-gradient(90deg, rgba(14, 15, 18, 0.94) 0%, rgba(14, 15, 18, 0.78) 38%, rgba(14, 15, 18, 0.38) 70%, rgba(14, 15, 18, 0.62) 100%),
     linear-gradient(180deg, rgba(14, 15, 18, 0.55) 0%, rgba(14, 15, 18, 0) 30%, rgba(14, 15, 18, 0.25) 70%, var(--bg) 100%);
 }
 .hero__grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"); }
-.hero__content { position: relative; max-width: 760px; }
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 72px); }
+.hero__content { position: relative; max-width: 720px; }
+.hero__logo { margin: 0; width: clamp(240px, 29vw, 430px); opacity: 0; transform: translateY(24px) scale(0.92); filter: drop-shadow(0 34px 50px rgba(0, 0, 0, 0.6)); will-change: transform; }
+.hero__logo img { width: 100%; height: auto; display: block; }
 .hero__eyebrow { color: var(--cream); opacity: 0.85; }
 .hero__title { font-size: clamp(2.7rem, 6.8vw, 5.8rem); line-height: 0.9; margin: 8px 0 24px; }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
@@ -222,7 +225,7 @@ body.nav-light .nav.is-scrolled { background: rgba(244, 239, 230, 0.78); color: 
 
 /* Reveal defaults (JS animates in) */
 [data-reveal] { opacity: 0; transform: translateY(32px); }
-html.no-motion [data-reveal], html.no-motion .hero__sub, html.no-motion .hero__cta, html.no-motion .hero__chips, html.no-motion .hero__eyebrow, html.no-motion .hero__scroll { opacity: 1; transform: none; }
+html.no-motion [data-reveal], html.no-motion .hero__sub, html.no-motion .hero__cta, html.no-motion .hero__chips, html.no-motion .hero__eyebrow, html.no-motion .hero__scroll, html.no-motion .hero__logo, html.no-motion .preloader__logo { opacity: 1; transform: none; }
 html.no-motion .hero__title .word { transform: none; }
 
 /* ---------- Bento (junk) ---------- */
@@ -383,6 +386,8 @@ html.no-motion [data-split] .sw > span, html.no-motion [data-split] .sw > em > s
   .nav__call { display: none; }
   .burger { display: block; }
   .hero { padding-bottom: 120px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 0; }
+  .hero__logo { order: -1; width: 128px; margin: 0 0 14px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55)); }
   .hero__bg img { object-position: 50% 42%; }
   .nav__name { font-size: 0.95rem; }
   .hero__bg::after { background: linear-gradient(180deg, rgba(14, 15, 18, 0.7) 0%, rgba(14, 15, 18, 0.55) 45%, rgba(14, 15, 18, 0.85) 80%, var(--bg) 100%); }
