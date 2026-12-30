@@ -235,7 +235,10 @@
     // Hero image drift on scroll
     gsap.to('.hero__bg img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__content', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '40% top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__logo', { yPercent: -22, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
+    // Badge: explicit start values + no immediateRender, otherwise the scrub tween captures the
+    // pre-intro opacity (0) as its start and the badge never comes back after scrolling up.
+    // No opacity fade here on purpose — the badge stays solid while the hero is on screen.
+    gsap.fromTo('.hero__logo', { yPercent: 0, opacity: 1 }, { yPercent: -16, opacity: 1, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
 
     // Parallax figures in the yard section
     document.querySelectorAll('[data-parallax]').forEach(function (el) {
