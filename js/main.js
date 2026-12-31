@@ -240,8 +240,8 @@
     // No opacity fade here on purpose — the badge stays solid while the hero is on screen.
     gsap.fromTo('.hero__logo', { yPercent: 0, opacity: 1 }, { yPercent: -16, opacity: 1, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
 
-    // Parallax figures in the yard section
-    document.querySelectorAll('[data-parallax]').forEach(function (el) {
+    // Parallax figures in the yard section (desktop only — on phones the collage is a short strip and the drift makes tiles collide)
+    if (window.matchMedia('(min-width: 861px)').matches) document.querySelectorAll('[data-parallax]').forEach(function (el) {
       var amt = parseFloat(el.getAttribute('data-parallax')) || 0;
       gsap.fromTo(el, { yPercent: -amt }, { yPercent: amt, ease: 'none', scrollTrigger: { trigger: el.closest('.section') || el, start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
     });
